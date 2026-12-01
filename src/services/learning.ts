@@ -208,30 +208,33 @@ export async function enrollInCourse(courseId: string): Promise<void> {
         throw new Error("Authentication required. Please sign in again.");
     }
 
-    const { error: rpcError } = await supabase.rpc("enroll_in_course", { p_course_id: courseId });
-    if (!rpcError) {
-        return;
+    const { error } = await supabase.rpc("enroll_in_course", { p_course_id: courseId });
+    if (error) {
+        throw error;
+    }
+}
+
+export function getEnrollmentErrorMessage(error: unknown): string {
+    const details = typeof error === "object" && error !== null
+        ? error as { code?: unknown; message?: unknown }
+        : null;
+    const code = typeof details?.code === "string" ? details.code : "";
+    const message = typeof details?.message === "string" ? details.message : "";
+
+    if (code === "PGRST202" || message.toLowerCase().includes("could not find the function")) {
+        return "Course enrolment is not configured on the server yet. Please contact the site administrator.";
+    }
+    if (code === "42501" || message.toLowerCase().includes("permission denied")) {
+        return "Your account does not currently have permission to enrol. Please contact the site administrator.";
+    }
+    if (code === "23503" || message.toLowerCase().includes("course not found")) {
+        return "This course is no longer available for enrolment.";
+    }
+    if (message.toLowerCase().includes("authentication required")) {
+        return "Your sign-in session has expired. Please sign in again.";
     }
 
-    const missingFunction = rpcError.code === "PGRST202"
-        || rpcError.message.toLowerCase().includes("could not find the function");
-    if (!missingFunction) {
-        throw rpcError;
-    }
-
-    const { error: insertError } = await supabase
-        .from("enrollments")
-        .upsert(
-            {
-                user_id: sessionData.session.user.id,
-                course_id: courseId,
-                status: "enrolled",
-            },
-            { onConflict: "user_id,course_id" },
-        );
-    if (insertError) {
-        throw insertError;
-    }
+    return "We couldn't complete your enrolment. Please try again. If the problem continues, contact the site administrator.";
 }
 
 export async function completeLesson(courseId: string, modulePosition: number): Promise<void> {

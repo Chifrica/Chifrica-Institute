@@ -14,6 +14,7 @@ import {
     submitExam,
     fetchPassedExamKeys,
     fetchEnrollments,
+    getEnrollmentErrorMessage,
     type Exam,
 } from "../../services/learning";
 import { getCurrentProfileName, getCurrentUserId } from "../../auth";
@@ -227,7 +228,7 @@ const Courses = () => {
             navigate(`/courses/${getCourseSlug(course.title)}/1`);
         } catch (error) {
             console.error("Unable to enrol in course.", error);
-            setServerError(error instanceof Error ? error.message : "Enrolment could not be saved.");
+            setServerError(getEnrollmentErrorMessage(error));
         } finally {
             setEnrolling(false);
         }
