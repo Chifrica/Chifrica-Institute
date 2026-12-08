@@ -461,14 +461,14 @@ const Courses = () => {
                         )}
                     </div>
 
-                    <div className="learning-question">
+                    {/* <div className="learning-question">
                         <label htmlFor="learning-question-input">Questions about this topic?</label>
                         <textarea
                             id="learning-question-input"
                             rows={3}
                             placeholder="Write a question or note for yourself..."
                         />
-                    </div>
+                    </div> */}
 
                     {examOpen && (
                         <section className="learning-exam" aria-labelledby="learning-exam-title">

@@ -18,30 +18,36 @@ import "./style.css";
 const ageGroups = [
     {
         id: "explorers",
-        ages: "Ages 5–8",
+        ages: "Primary",
         title: "Little Explorers",
         description: "Build curiosity through stories, games, colours and simple problem-solving.",
         icon: FiStar,
         accent: "yellow",
-        courses: ["Creative Coding", "Logic Games", "Digital Storytelling"],
+        image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85",
+        imageAlt: "Children taking part in a hands-on classroom activity",
+        courses: ["Creative coding", "Logic and problem-solving", "Digital storytelling"],
     },
     {
         id: "coders",
-        ages: "Ages 9–12",
+        ages: "Junior Secondary",
         title: "Young Coders",
         description: "Create games, websites and animations with guided, hands-on projects.",
         icon: FiCode,
         accent: "mint",
-        courses: ["Scratch", "Python Starter", "Web Basics"],
+        image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85",
+        imageAlt: "Students collaborating on a practical learning project",
+        courses: ["Scratch and game design", "Python foundations", "Web projects"],
     },
     {
         id: "innovators",
-        ages: "Ages 13–17",
+        ages: "Senior Secondary",
         title: "Future Innovators",
         description: "Explore real-world technology, robotics, AI and independent creation.",
         icon: FiCpu,
         accent: "blue",
-        courses: ["Python", "AI Foundations", "Robotics"],
+        image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85",
+        imageAlt: "A student working on a practical robotics project",
+        courses: ["Python and app development", "AI foundations", "Robotics projects"],
     },
 ];
 
@@ -79,6 +85,7 @@ const learningPaths = [
 const KidsAcademy = () => {
     const navigate = useNavigate();
     const [activeAge, setActiveAge] = useState("coders");
+    const [showStageDetails, setShowStageDetails] = useState(false);
     const [openFaq, setOpenFaq] = useState(0);
     const selectedAge = ageGroups.find((group) => group.id === activeAge) ?? ageGroups[1];
 
@@ -132,17 +139,19 @@ const KidsAcademy = () => {
                     <p>CHOOSE A LEARNING ADVENTURE</p>
                     <h2 id="kids-age-title">Made for every stage</h2>
                 </div>
-                <div className="kids-age-tabs" role="tablist" aria-label="Learning age groups">
+                <div className="kids-age-tabs" role="group" aria-label="Choose a school level">
                     {ageGroups.map((group) => {
                         const Icon = group.icon;
                         return (
                             <button
                                 key={group.id}
                                 type="button"
-                                role="tab"
-                                aria-selected={activeAge === group.id}
+                                aria-pressed={activeAge === group.id}
                                 className={`${group.accent}${activeAge === group.id ? " is-active" : ""}`}
-                                onClick={() => setActiveAge(group.id)}
+                                onClick={() => {
+                                    setActiveAge(group.id);
+                                    setShowStageDetails(true);
+                                }}
                             >
                                 <Icon aria-hidden="true" />
                                 <span><small>{group.ages}</small><strong>{group.title}</strong></span>
@@ -150,20 +159,51 @@ const KidsAcademy = () => {
                         );
                     })}
                 </div>
-                <div className="kids-age-result" role="tabpanel">
-                    <div>
-                        <p>{selectedAge.ages}</p>
-                        <h3>{selectedAge.title}</h3>
-                        <span>{selectedAge.description}</span>
+                <div className={`kids-stage-card${showStageDetails ? " is-flipped" : ""}`} aria-live="polite">
+                    <div className="kids-stage-card-inner">
+                        <article
+                            className="kids-stage-face kids-stage-front"
+                            aria-hidden={showStageDetails}
+                            inert={showStageDetails}
+                        >
+                            <img src={selectedAge.image} alt={selectedAge.imageAlt} />
+                            <div className="kids-stage-copy">
+                                <p className="kids-stage-level">{selectedAge.ages}</p>
+                                <h3>{selectedAge.title}</h3>
+                                <p>{selectedAge.description}</p>
+                                <button type="button" onClick={() => setShowStageDetails(true)}>
+                                    Explore this stage <FiArrowRight aria-hidden="true" />
+                                </button>
+                            </div>
+                        </article>
+                        <article
+                            className="kids-stage-face kids-stage-back"
+                            aria-hidden={!showStageDetails}
+                            inert={!showStageDetails}
+                        >
+                            <div className="kids-stage-back-image">
+                                <img src={selectedAge.image} alt="" />
+                                <span>Learn by making</span>
+                            </div>
+                            <div className="kids-stage-copy">
+                                <p className="kids-stage-level">{selectedAge.ages} · {selectedAge.title}</p>
+                                <h3>Skills for curious minds</h3>
+                                <ul>
+                                    {selectedAge.courses.map((course) => (
+                                        <li key={course}><FiCheck aria-hidden="true" /> {course}</li>
+                                    ))}
+                                </ul>
+                                <div className="kids-stage-actions">
+                                    <button type="button" className="kids-stage-back-button" onClick={() => setShowStageDetails(false)}>
+                                        Back to overview
+                                    </button>
+                                    <button type="button" className="kids-stage-explore" onClick={() => navigate("/courses")}>
+                                        Explore courses <FiArrowRight aria-hidden="true" />
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <ul>
-                        {selectedAge.courses.map((course) => (
-                            <li key={course}><FiCheck aria-hidden="true" /> {course}</li>
-                        ))}
-                    </ul>
-                    <button type="button" onClick={() => navigate("/courses")}>
-                        Explore learning path <FiArrowRight aria-hidden="true" />
-                    </button>
                 </div>
             </section>
 

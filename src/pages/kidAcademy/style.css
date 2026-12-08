@@ -58,7 +58,7 @@
 .kids-hero-copy h1 {
     max-width: 650px;
     margin: 18px 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(48px, 6vw, 76px);
     line-height: .98;
     letter-spacing: -3px;
@@ -87,8 +87,7 @@
 
 .kids-primary-action,
 .kids-final-cta button,
-.kids-challenge-board button,
-.kids-age-result button {
+.kids-challenge-board button {
     min-height: 52px;
     display: inline-flex;
     align-items: center;
@@ -112,7 +111,6 @@
 .kids-primary-action svg,
 .kids-final-cta button svg,
 .kids-challenge-board button svg,
-.kids-age-result button svg,
 .kids-path-card button svg {
     width: 16px;
     height: 16px;
@@ -120,8 +118,7 @@
 
 .kids-primary-action:hover,
 .kids-final-cta button:hover,
-.kids-challenge-board button:hover,
-.kids-age-result button:hover {
+.kids-challenge-board button:hover {
     background: #173f2c;
     transform: translateY(-2px);
 }
@@ -333,7 +330,7 @@
 
 .kids-section-heading h2 {
     margin: 8px 0 28px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(32px, 4vw, 46px);
     letter-spacing: -1px;
 }
@@ -341,42 +338,47 @@
 .kids-age-tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 4px;
+    width: min(760px, 100%);
+    margin: 0 auto 18px;
+    padding: 5px;
+    border: 1px solid #e5ebe7;
+    border-radius: 12px;
+    background: #f5f8f6;
 }
 
 .kids-age-tabs button {
-    min-height: 92px;
+    min-height: 68px;
     display: flex;
     align-items: center;
-    gap: 13px;
-    border: 1px solid #e5ebe7;
-    border-radius: 12px;
-    background: #fff;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
     color: #173126;
     cursor: pointer;
-    padding: 16px 20px;
+    padding: 10px 12px;
     text-align: left;
     font: inherit;
-    transition: transform 180ms ease, border-color 180ms ease;
+    transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .kids-age-tabs button:hover,
 .kids-age-tabs button.is-active {
-    transform: translateY(-3px);
-    border-color: #7db394;
-    box-shadow: 0 12px 28px rgb(38 83 58 / 8%);
+    border-color: #dce8df;
+    background: #fff;
+    box-shadow: 0 3px 10px rgb(38 83 58 / 7%);
 }
 
 .kids-age-tabs button > svg {
-    width: 42px;
-    height: 42px;
-    padding: 10px;
-    border-radius: 10px;
+    width: 20px;
+    height: 20px;
 }
 
-.kids-age-tabs button.yellow > svg { background: #fff3c8; color: #9b7417; }
-.kids-age-tabs button.mint > svg { background: #dff3e7; color: #277a50; }
-.kids-age-tabs button.blue > svg { background: #ddeafa; color: #4e74a8; }
+.kids-age-tabs button.yellow > svg { color: #9b7417; }
+.kids-age-tabs button.mint > svg { color: #277a50; }
+.kids-age-tabs button.blue > svg { color: #4e74a8; }
 
 .kids-age-tabs button span,
 .kids-age-tabs button small,
@@ -387,72 +389,187 @@
 .kids-age-tabs button small {
     margin-bottom: 3px;
     color: #89968f;
-    font-size: 14px;
+    font-size: 10px;
 }
 
 .kids-age-tabs button strong {
-    font-size: 18px;
+    font-size: 12px;
 }
 
-.kids-age-result {
+.kids-stage-card {
+    width: min(900px, 100%);
+    min-height: 350px;
+    margin: 0 auto;
+    perspective: 1200px;
+}
+
+.kids-stage-card-inner {
+    position: relative;
+    min-height: 350px;
+    transform-style: preserve-3d;
+    transition: transform 650ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.kids-stage-card.is-flipped .kids-stage-card-inner {
+    transform: rotateY(180deg);
+}
+
+.kids-stage-face {
+    position: absolute;
+    inset: 0;
     display: grid;
-    grid-template-columns: 1.25fr 1fr auto;
-    align-items: center;
-    gap: 24px;
-    margin-top: 14px;
-    padding: 24px 26px;
-    border-radius: 12px;
-    background: #173f2c;
-    color: #fff;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 1px solid #e4ebe6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgb(30 69 48 / 10%);
+    backface-visibility: hidden;
 }
 
-.kids-age-result p {
-    margin: 0 0 3px;
-    color: #abd2bb;
-    font-size: 13px;
+.kids-stage-face > img,
+.kids-stage-back-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+
+.kids-stage-front > img {
+    object-position: center;
+}
+
+.kids-stage-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(24px, 5vw, 52px);
+}
+
+.kids-stage-level {
+    margin: 0 0 9px;
+    color: #277a50;
+    font-size: 10px;
     font-weight: 800;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
 }
 
-.kids-age-result h3 {
-    margin: 0 0 5px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
+.kids-stage-copy h3 {
+    margin: 0 0 12px;
+    color: #173126;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.12;
 }
 
-.kids-age-result > div span {
-    color: rgb(255 255 255 / 68%);
-    font-size: 14px;
-}
-
-.kids-age-result ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+.kids-stage-copy > p:not(.kids-stage-level) {
     margin: 0;
+    color: #6b7971;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.kids-stage-copy > button,
+.kids-stage-explore {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 23px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #277a50;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.kids-stage-copy > button svg,
+.kids-stage-explore svg {
+    width: 15px;
+    height: 15px;
+}
+
+.kids-stage-back {
+    transform: rotateY(180deg);
+}
+
+.kids-stage-back-image {
+    position: relative;
+    min-height: 350px;
+}
+
+.kids-stage-back-image::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgb(15 40 27 / 68%));
+}
+
+.kids-stage-back-image span {
+    position: absolute;
+    z-index: 1;
+    bottom: 24px;
+    left: 24px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.kids-stage-copy ul {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    margin: 8px 0 0;
     padding: 0;
     list-style: none;
 }
 
-.kids-age-result li {
+.kids-stage-copy li {
     display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #506258;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.kids-stage-copy li svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    margin-top: 1px;
+    color: #277a50;
+}
+
+.kids-stage-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    color: rgb(255 255 255 / 82%);
-    font-size: 14px;
+    gap: 12px;
+    margin-top: 8px;
 }
 
-.kids-age-result li svg {
-    width: 13px;
-    height: 13px;
-    color: #99d1af;
+.kids-stage-actions .kids-stage-explore {
+    margin-top: 16px;
 }
 
-.kids-age-result button {
-    min-width: 160px;
-    padding: 0 14px;
-    background: #fff;
-    color: #173f2c;
+.kids-stage-back-button {
+    margin-top: 16px;
+    padding: 10px 0;
+    border: 0;
+    background: transparent;
+    color: #617267;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
 }
 
 .kids-learning {
@@ -518,7 +635,7 @@
 
 .kids-path-card h3 {
     margin: 15px 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: 24px;
 }
 
@@ -563,7 +680,7 @@
 .kids-challenge-copy h2 {
     max-width: 620px;
     margin: 10px 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(38px, 5vw, 58px);
     line-height: 1;
 }
@@ -597,7 +714,7 @@
 }
 
 .kids-challenge-number strong {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: 32px;
     line-height: 1;
 }
@@ -668,7 +785,7 @@
 
 .kids-trust-grid h3 {
     margin: 18px 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: 24px;
 }
 
@@ -742,7 +859,7 @@
 
 .kids-final-cta h2 {
     margin: 8px 0 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(32px, 4vw, 44px);
 }
 
@@ -812,24 +929,28 @@
         margin: 0 auto;
     }
 
-    .kids-age-tabs,
     .kids-trust-grid {
         grid-template-columns: 1fr;
     }
 
-    .kids-age-result {
-        grid-template-columns: 1fr;
-        text-align: center;
+    .kids-stage-card,
+    .kids-stage-card-inner {
+        min-height: 320px;
     }
 
-    .kids-age-result ul {
-        width: 100%;
-        max-width: 360px;
-        margin: 0 auto;
+    .kids-stage-face,
+    .kids-stage-back {
+        grid-template-columns: .9fr 1.1fr;
     }
 
-    .kids-age-result button {
-        width: 100%;
+    .kids-stage-face > img,
+    .kids-stage-back-image img,
+    .kids-stage-back-image {
+        min-height: 320px;
+    }
+
+    .kids-stage-copy {
+        padding: 24px;
     }
 
     .kids-challenge {
@@ -918,11 +1039,106 @@
     }
 
     .kids-age-tabs button {
-        min-height: 82px;
+        min-height: 62px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 7px 4px;
+        text-align: center;
+    }
+
+    .kids-age-tabs button > svg {
+        display: none;
+    }
+
+    .kids-age-tabs button small {
+        font-size: 8px;
+    }
+
+    .kids-age-tabs button strong {
+        font-size: 9px;
+    }
+
+    .kids-stage-card,
+    .kids-stage-card-inner {
+        min-height: 0;
+    }
+
+    .kids-stage-face,
+    .kids-stage-back {
+        position: relative;
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .kids-stage-card-inner {
+        display: grid;
+        transform-style: preserve-3d;
+    }
+
+    .kids-stage-card.is-flipped .kids-stage-card-inner {
+        transform: none;
+    }
+
+    .kids-stage-face {
+        grid-area: 1 / 1;
+        backface-visibility: visible;
+        transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    .kids-stage-front {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .kids-stage-card.is-flipped .kids-stage-front {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .kids-stage-back {
+        transform: none;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .kids-stage-card.is-flipped .kids-stage-back {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .kids-stage-face > img,
+    .kids-stage-back-image img,
+    .kids-stage-back-image {
+        min-height: 190px;
+        height: 190px;
+    }
+
+    .kids-stage-copy {
+        padding: 22px;
+    }
+
+    .kids-stage-copy h3 {
+        font-size: 24px;
+    }
+
+    .kids-stage-actions {
+        width: 100%;
+    }
+
+    .kids-stage-actions .kids-stage-explore {
+        flex: 1;
     }
 
     .kids-path-grid {
         grid-template-columns: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .kids-stage-card-inner,
+        .kids-stage-face,
+        .kids-age-tabs button {
+            transition: none;
+        }
     }
 
     .kids-challenge {
